@@ -9,7 +9,7 @@ const DETAILS = [
   },
   {
     title: "What we do",
-    text: "We build software and automation for organisations, design small games to learn how people play, and study how the brain works.",
+    text: "We build software and automation for organisations, create study tools for students, design small games to learn how people play, and study how the brain works.",
   },
   {
     title: "How we work",

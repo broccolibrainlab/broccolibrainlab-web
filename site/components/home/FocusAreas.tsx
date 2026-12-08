@@ -13,7 +13,9 @@ export default function FocusAreas() {
             <h2 className="lp-big" id="focus-title">
               Our focus areas
             </h2>
-            <p className="lp-big lp-head-lede">Business solutions and gaming: where the people who connect here build and play.</p>
+            <p className="lp-big lp-head-lede">
+              Business solutions, gaming and education: where the people who connect here build, play and learn.
+            </p>
           </div>
           <div className="lp-head-aside">
             <p className="lp-small">Each area has its own page, projects and people. Start with the one closest to your field.</p>
@@ -34,7 +36,7 @@ export default function FocusAreas() {
               </h3>
               <p className="lp-small lp-card-text">{area.summary}</p>
               <div className="lp-card-art">
-                {hasArt(area.key) && <AreaArt area={area.key} tone={area.key === "business" ? "light" : "dark"} />}
+                {hasArt(area.key) && <AreaArt area={area.key} tone={area.key === "gaming" ? "dark" : "light"} />}
               </div>
             </li>
           ))}

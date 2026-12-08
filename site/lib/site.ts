@@ -4,7 +4,7 @@ export const SITE = {
   name: "Broccoli Brain Lab",
   tagline: "Observe, Question, Explore",
   description:
-    "Broccoli Brain Lab is where people from different fields connect to build better solutions for the world — in business and gaming.",
+    "Broccoli Brain Lab is where people from different fields connect to build better solutions for the world — in business, gaming and education.",
   linkedinUrl: "https://www.linkedin.com/company/116784298/",
   email: "info@broccolibrain.net",
 } as const;
@@ -21,10 +21,11 @@ export const PAGE = {
   neuroResources: "/neuroscience/resources/",
   saliency: "/neuroscience/resources/saliency/",
   gaming: "/gaming/",
+  education: "/education/",
 } as const;
 
 /** Palettes, matching the data-page-theme blocks at the top of app/globals.css. */
-export type Theme = "home" | "business" | "neuro" | "gaming";
+export type Theme = "home" | "business" | "neuro" | "gaming" | "education";
 
 /** Each page's --bg, used for the browser's theme-color. Every page shares the charcoal-and-sage palette. */
 export const THEME_COLOR: Record<Theme, string> = {
@@ -32,6 +33,7 @@ export const THEME_COLOR: Record<Theme, string> = {
   business: "#141815",
   neuro: "#141815",
   gaming: "#141815",
+  education: "#141815",
 };
 
 /** In-page section ids, per page. Nav links, CTAs and the sections themselves all read from here. */
@@ -61,6 +63,12 @@ export const NEURO_SECTION = {
 export const GAMING_SECTION = {
   play: "play",
   exploring: "exploring",
+  contact: "contact",
+} as const;
+
+export const EDUCATION_SECTION = {
+  exploring: "exploring",
+  cramless: "cramless",
   contact: "contact",
 } as const;
 
@@ -101,6 +109,12 @@ export const ALL_AREAS: readonly Area[] = [
     label: "Gaming",
     href: PAGE.gaming,
     summary: "Games we design and build, and what they teach us.",
+  },
+  {
+    key: "education",
+    label: "Education",
+    href: PAGE.education,
+    summary: "Study tools grounded in cognitive science, starting with Cramless.",
   },
 ];
 

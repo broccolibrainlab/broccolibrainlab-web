@@ -2,10 +2,13 @@
 // the outer edge stays well inside the hero. It's drawn on a circle that turns a third of a circle on load, inside a group
 // that squashes the circle into a tilted ellipse, so the lines travel around the ellipse while its shape and
 // size never change (it never reaches the hero's edges, even mid-turn). After that one turn the hero is still.
-const RING_CENTRE = [740, 410] as const; // a little above the hero's middle, and slightly right of it
-const RING_OUTER = 620; // the ellipse is 620 × 330 at its widest
-const RING_SQUASH = 330 / RING_OUTER;
-const RING_INNER = 220; // the clear centre: 220 × 117
+//
+// The SVG's origin (0, 0) is centred at the subject of the hero photos (51.4% X, 45.8% Y, matched by
+// `.lp-hero-photo`'s `object-position` and `.lp-ring`'s `left`/`top` in globals.css) so the people always
+// show cleanly through the clear centre of the spiral on every screen size.
+const RING_OUTER = 620; // the ellipse is 620 × 370 at its widest
+const RING_SQUASH = 370 / RING_OUTER;
+const RING_INNER = 260; // the clear centre: 520 × 310 in viewBox units
 
 const RING_LINES = 84;
 
@@ -23,10 +26,9 @@ const RING = Array.from({ length: RING_LINES }, (_, i) => {
 });
 
 function RingOverlay() {
-  const [cx, cy] = RING_CENTRE;
   return (
-    <svg className="lp-ring" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-      <g transform={`translate(${cx} ${cy}) rotate(-14) scale(1 ${RING_SQUASH.toFixed(4)})`}>
+    <svg className="lp-ring" viewBox="-640 -380 1280 760" aria-hidden="true" focusable="false">
+      <g transform={`rotate(-14) scale(1 ${RING_SQUASH.toFixed(4)})`}>
         <g className="lp-ring-spin">
           {RING.map((line, i) => (
             <line key={i} {...line} />

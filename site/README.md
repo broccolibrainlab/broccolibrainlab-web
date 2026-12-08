@@ -8,6 +8,7 @@ site/
 │   ├── layout.tsx         <html>, metadata, self-hosted Inter via next/font
 │   ├── page.tsx           home: where people connect (/), with the focus areas and the team
 │   ├── business/          Business Solutions (/business/), a focus area
+│   ├── education/         Education (/education/), a focus area featuring Cramless
 │   ├── neuroscience/      the Neuroscience Lab (/neuroscience/), its Resources and the Saliency tool
 │   ├── gaming/            the Gaming page (/gaming/), with the slot for the featured game
 │   ├── resources/         old URLs; forward to /neuroscience/resources/…

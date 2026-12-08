@@ -2,11 +2,13 @@ import type { Area } from "@/lib/site";
 
 // Illustrations for the focus areas, drawn as SVG at build time (no image files), in the site palette:
 // charcoal, deep green, sage and pale paper, with strong light/dark contrast.
-//   business  a desk with a monitor showing a dashboard (figures, bar and line charts), a phone with a
-//             chart, a mug, and gears for automation
-//   gaming    a screen showing a small platform level with our own character (a broccoli sprout, after
-//             the lab's name), and a game controller in front
-// "light" sits on paper (the business card); "dark" sits on charcoal (the gaming card and game stage).
+//   business   a desk with a monitor showing a dashboard (figures, bar and line charts), a phone with a
+//              chart, a mug, and gears for automation
+//   gaming     a screen showing a small platform level with our own character (a broccoli sprout, after
+//              the lab's name), and a game controller in front
+//   education  a timetable sheet beside a tablet showing time-blocked study sessions, spaced-review
+//              markers, and a focus timer ring
+// "light" sits on paper (business and education cards); "dark" sits on charcoal (gaming card and game stage).
 // The area pages' heroes use photos instead (components/business/Hero.tsx, components/gaming/Hero.tsx).
 // The level and its character are our own: plain stone platforms, leaves to collect and a doorway out.
 // Each scene is drawn once in a 600 × 450 box, then placed to suit the card, hero or game stage.
@@ -22,6 +24,11 @@ const BUSINESS = {
 const GAMING = {
   light: { bg: "#e6eae1", dots: "#141815", bezel: "#141815", sky: "#cfd8ca", hill: "#a4c7ae", hill2: "#b8c9b9", cloud: "#f7f7f2", ground: "#2f5a3c", groundTop: "#4f7a5c", block: "#1b251e", coin: "#2f5a3c", floret: "#2f5a3c", floretLight: "#4f7a5c", stem: "#f7f7f2", eye: "#141815", hud: "#1b251e", pad: "#e6eae1", button: "#a4c7ae", button2: "#e6eae1", body: "#141815" },
   dark: { bg: "#1b251e", dots: "#a4c7ae", bezel: "#e6eae1", sky: "#0f1210", hill: "#2f5a3c", hill2: "#24302a", cloud: "#3a4a3e", ground: "#a4c7ae", groundTop: "#e2f8e6", block: "#a4c7ae", coin: "#e2f8e6", floret: "#a4c7ae", floretLight: "#e2f8e6", stem: "#e6eae1", eye: "#141815", hud: "#e2f8e6", pad: "#141815", button: "#2f5a3c", button2: "#4f7a5c", body: "#e6eae1" },
+};
+
+const EDUCATION = {
+  light: { bg: "#e6eae1", dots: "#141815", bezel: "#141815", screen: "#f7f7f2", sheet: "#f7f7f2", sheetEdge: "#cfd8ca", card: "#e6eae1", primary: "#2f5a3c", secondary: "#a4c7ae", ink: "#1b251e", desk: "#141815", accentText: "#f7f7f2" },
+  dark: { bg: "#141815", dots: "#a4c7ae", bezel: "#e6eae1", screen: "#1b251e", sheet: "#24302a", sheetEdge: "#3a4a3e", card: "#2a372d", primary: "#a4c7ae", secondary: "#4f7a5c", ink: "#e2f8e6", desk: "#a4c7ae", accentText: "#141815" },
 };
 
 /** A gear: a disc with square teeth and a hole in the middle. */
@@ -197,9 +204,103 @@ function GamingScene({ tone, id }: { tone: Tone; id: string }) {
   );
 }
 
+function EducationScene({ tone }: { tone: Tone }) {
+  const c = EDUCATION[tone];
+  const blocks = [
+    { y: 122, w: 158, bar: c.primary, done: true },
+    { y: 168, w: 186, bar: c.primary, done: true },
+    { y: 214, w: 142, bar: c.secondary, done: false },
+    { y: 260, w: 120, bar: c.secondary, done: false },
+  ];
+  return (
+    <g>
+      {/* Exam timetable sheet on the left, angled gently toward the planner. */}
+      <g transform="translate(38 112) rotate(-5)">
+        <rect x={0} y={0} width={156} height={212} rx={10} fill={c.sheet} stroke={c.sheetEdge} strokeWidth={2} />
+        <rect x={16} y={18} width={64} height={8} rx={4} fill={c.primary} />
+        <rect x={16} y={34} width={116} height={5} rx={2.5} fill={c.sheetEdge} />
+        {[60, 102, 144].map((y, i) => (
+          <g key={y}>
+            <rect x={16} y={y} width={124} height={30} rx={6} fill={c.card} />
+            <circle cx={30} cy={y + 15} r={5} fill={i === 0 ? c.primary : c.secondary} />
+            <rect x={44} y={y + 9} width={56} height={5} rx={2.5} fill={c.ink} />
+            <rect x={44} y={y + 18} width={36} height={4} rx={2} fill={c.primary} opacity={0.7} />
+          </g>
+        ))}
+        <rect x={16} y={186} width={76} height={10} rx={5} fill={c.secondary} />
+      </g>
+
+      {/* Main planner screen with study-science blocks and a focus ring. */}
+      <rect x={212} y={48} width={332} height={278} rx={16} fill={c.bezel} />
+      <rect x={226} y={62} width={304} height={250} rx={6} fill={c.screen} />
+
+      {/* Top banner inside the planner screen. */}
+      <rect x={240} y={76} width={276} height={34} rx={8} fill={c.ink} />
+      <rect x={254} y={89} width={114} height={8} rx={4} fill={c.secondary} />
+      <rect x={450} y={84} width={52} height={18} rx={9} fill={c.secondary} />
+
+      {/* Time-blocked study sessions. */}
+      {blocks.map((block) => (
+        <g key={block.y}>
+          <rect x={240} y={block.y} width={276} height={36} rx={7} fill={c.card} />
+          <rect x={240} y={block.y} width={6} height={36} rx={3} fill={block.bar} />
+          <rect x={256} y={block.y + 10} width={block.w} height={6} rx={3} fill={c.ink} />
+          <rect x={256} y={block.y + 21} width={74} height={4} rx={2} fill={c.primary} opacity={0.65} />
+          <circle
+            cx={498}
+            cy={block.y + 18}
+            r={8}
+            fill={block.done ? c.primary : "none"}
+            stroke={c.primary}
+            strokeWidth={2}
+          />
+          {block.done && (
+            <path
+              d={`M494 ${block.y + 18} l3 3 l5 -6`}
+              fill="none"
+              stroke={c.accentText}
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+        </g>
+      ))}
+
+      {/* Focus timer badge at top-right corner of the screen. */}
+      <g transform="translate(528 52)">
+        <circle cx={0} cy={0} r={28} fill={c.screen} stroke={c.bezel} strokeWidth={4} />
+        <circle cx={0} cy={0} r={18} fill="none" stroke={c.secondary} strokeWidth={5} />
+        <circle
+          cx={0}
+          cy={0}
+          r={18}
+          fill="none"
+          stroke={c.primary}
+          strokeWidth={5}
+          strokeDasharray="82 113"
+          strokeLinecap="round"
+          transform="rotate(-90)"
+        />
+        <circle cx={0} cy={0} r={4} fill={c.ink} />
+      </g>
+
+      {/* Desk surface. */}
+      <line x1={16} y1={341} x2={584} y2={341} stroke={c.desk} strokeWidth={3} strokeLinecap="round" />
+    </g>
+  );
+}
+
 const SCENES = {
   business: ({ tone }: { tone: Tone; id: string }) => <BusinessScene tone={tone} />,
   gaming: ({ tone, id }: { tone: Tone; id: string }) => <GamingScene tone={tone} id={id} />,
+  education: ({ tone }: { tone: Tone; id: string }) => <EducationScene tone={tone} />,
+} as const;
+
+const PALETTES = {
+  business: BUSINESS,
+  gaming: GAMING,
+  education: EDUCATION,
 } as const;
 
 export type ArtArea = Extract<Area["key"], keyof typeof SCENES>;
@@ -215,7 +316,7 @@ const LAYOUT = {
 function Canvas({ area, tone, layout, className }: { area: ArtArea; tone: Tone; layout: keyof typeof LAYOUT; className: string }) {
   const [w, h, x, y, scale] = LAYOUT[layout];
   const id = `art-${area}-${tone}-${layout}`;
-  const c = area === "business" ? BUSINESS[tone] : GAMING[tone];
+  const c = PALETTES[area][tone];
   const Scene = SCENES[area];
   return (
     <svg className={className} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">

@@ -18,6 +18,7 @@
   --swatch-business: #a4c7ae;
   --swatch-neuro: #a4c7ae;
   --swatch-gaming: #a4c7ae;
+  --swatch-education: #a4c7ae;
 
   --button-bg: #f2f2ec;
   --button-text: #121513;
@@ -46,7 +47,8 @@
 .tone-home,
 .tone-business,
 .tone-neuro,
-.tone-gaming {
+.tone-gaming,
+.tone-education {
   --bg: #141815;
   --surface: #0f1210;
   --surface-active: #18201a;
@@ -2243,9 +2245,10 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 55%;
+  /* Anchored to the focal subjects in the hero photos (51.4% X, 45.8% Y) so they always align with .lp-ring. */
+  object-position: 51.4% 45.8%;
   /* The blurred preview HeroPhoto inlines, shown until the photo itself has loaded. */
-  background-position: center 55%;
+  background-position: 51.4% 45.8%;
   background-size: cover;
   filter: grayscale(1) contrast(1.08) brightness(0.62);
 }
@@ -2262,16 +2265,17 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   pointer-events: none;
 }
 
-/* The faint ring of lines over every hero (LpHero's RingOverlay): lines between two ellipses, so the centre
-   is clear and the ring never reaches the hero's edges. Tilted; on load it turns a third of a circle, slowing
-   to a stop,
-   and then nothing in the hero moves (not on scroll, not on hover). */
+/* The faint ring of lines over every hero (LpHero's RingOverlay): centred directly over the hero photo's
+   focal point (51.4% X, 45.8% Y) so the people show cleanly through the clear hole at every viewport size. */
 .lp-ring {
   position: absolute;
-  inset: 0;
+  top: 45.8%;
+  left: 51.4%;
   z-index: 1;
-  width: 100%;
-  height: 100%;
+  width: clamp(540px, 88vw, 1340px);
+  height: auto;
+  aspect-ratio: 1280 / 760;
+  transform: translate(-50%, -50%);
   overflow: visible;
   pointer-events: none;
 }
@@ -2643,9 +2647,13 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   max-width: 380px;
 }
 
+.lp-head-aside .lp-actions {
+  margin-top: 8px;
+}
+
 .lp-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px 16px;
   margin-top: 115px;
 }
@@ -2679,12 +2687,13 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
 
 .lp-card-text {
   margin-top: 3px;
+  margin-bottom: 16px;
   color: #939393;
 }
 
 .lp-card-art {
   aspect-ratio: 4 / 3;
-  margin-top: 16px;
+  margin-top: auto;
   overflow: hidden;
   background: var(--bg);
 }
@@ -2748,6 +2757,21 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.lp-stage-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.lp-stage-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-top: 40px;
 }
 
 .lp-stage-note {
@@ -2970,23 +2994,29 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   margin-top: 16px;
 }
 
-@media (max-width: 991px) {
-  .lp-hero-title {
-    font-size: 67px;
-    letter-spacing: -3px;
+@media (max-width: 1080px) {
+  .lp-hero-panel {
+    width: clamp(360px, 38vw, 450px);
   }
 
+  .lp-hero-title {
+    max-width: calc(100% - clamp(360px, 38vw, 450px) - 56px);
+    font-size: clamp(50px, 6.2vw, 86px);
+    letter-spacing: -0.045em;
+  }
 }
 
-@media (max-width: 767px) {
-  /* Phones: the ring sits in the photo above the headline, centred (undoing the desktop shift to the right,
-     20 of the drawing's 1440 units) so it stays clear of both sides. */
-  .lp-ring {
-    inset: 3% 0 auto;
-    height: 62%;
-    transform: translateX(-1.39%);
+@media (max-width: 991px) {
+  .lp-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .lp-stage-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   .lp-intro,
   .lp-process,
   .lp-areas,
@@ -2995,11 +3025,7 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
     --lp-gutter: 24px;
   }
 
-  .lp-big {
-    font-size: 21px;
-  }
-
-  /* Hero: the photo fills the screen with the headline on it; the panel follows below. */
+  /* Tablets and phones: the photo fills the screen with the headline on it; the panel follows below. */
   .lp-hero {
     height: auto;
     min-height: 0;
@@ -3013,8 +3039,8 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
 
   .lp-hero-title {
     max-width: none;
-    font-size: 14vw;
-    letter-spacing: -2px;
+    font-size: clamp(44px, 12.5vw, 76px);
+    letter-spacing: -0.04em;
   }
 
   .lp-hero-panel {
@@ -3050,12 +3076,26 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   }
 
   .lp-figure-stack {
-    font-size: 10.5vw;
-    letter-spacing: -2px;
+    font-size: clamp(36px, 9.5vw, 68px);
+    letter-spacing: -0.04em;
   }
 
   .lp-process {
     min-height: 0;
+  }
+
+  .lp-steps {
+    margin-inline: 0;
+  }
+
+  .lp-intro-mark {
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-big {
+    font-size: 21px;
   }
 
   .lp-cards {
@@ -3066,6 +3106,14 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
   .lp-stage {
     aspect-ratio: 4 / 5;
     margin-top: 64px;
+  }
+
+  .lp-stage:has(.lp-stage-video) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .lp-stage-highlights {
+    grid-template-columns: 1fr;
   }
 
   .lp-list {
@@ -3080,12 +3128,8 @@ html:not(.js) .nav-group:not(:hover, :focus-within) .nav-group-panel {
     margin-top: 48px;
   }
 
-  .lp-steps {
-    margin-inline: 0;
-  }
-
-  .lp-intro-mark {
-    padding-block: 8px;
+  .lp-members .member {
+    min-width: 0;
   }
 
   .lp-closing-details {
